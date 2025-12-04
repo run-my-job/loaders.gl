@@ -1,17 +1,11 @@
 name: test
 
 # On every pull request, but only on push to master
-on:
-  push:
-    branches:
-    - master
-    - dev
-    - release
-  pull_request:
+on: push
 
 jobs:
   test:
-    runs-on: ubuntu-20.04
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4.1.1
@@ -40,7 +34,7 @@ jobs:
       - name: Build website
         run: |
           cd website; yarn build
-  
+
       - name: Coveralls
         uses: coverallsapp/github-action@master
         with:
